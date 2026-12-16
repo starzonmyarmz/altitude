@@ -58,6 +58,33 @@ fn dry_alone_passes_input_through_after_its_fade_in() {
 }
 
 #[test]
+fn no_blend_passes_input_through() {
+    let input = riff();
+    let mut engine = Engine::new(SR);
+    engine.set(Settings { blend: 0.0, ..floors(30.0, 60.0, 70.0, 50.0, 25.0) });
+    engine.reset();
+    let mut left = input.clone();
+    let mut right = input.clone();
+    engine.process(&mut left, &mut right);
+    assert_eq!(left, input);
+    assert_eq!(right, input);
+}
+
+#[test]
+fn half_blend_sits_between_dry_and_wet() {
+    let input = riff();
+    let wet = render(&input, floors(30.0, 60.0, 70.0, 50.0, 25.0)).0;
+    let mut engine = Engine::new(SR);
+    engine.set(Settings { blend: 50.0, ..floors(30.0, 60.0, 70.0, 50.0, 25.0) });
+    engine.reset();
+    let mut half = input.clone();
+    engine.process(&mut half, &mut input.clone());
+    for ((h, w), d) in half.iter().zip(&wet).zip(&input) {
+        assert!((h - (d + w) / 2.0).abs() < 1e-5);
+    }
+}
+
+#[test]
 fn a_switched_off_floor_is_silent() {
     let input = riff();
     let on = render(&input, floors(0.0, 100.0, 0.0, 0.0, 0.0)).0;

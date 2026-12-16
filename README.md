@@ -2,7 +2,7 @@
 
 Stacked octaves, from cave to peak: a VST3 and CLAP plugin
 
-<img src="docs/altitude.png" width="308" alt="Altitude, a powder-blue stompbox printed in navy, with ivory Tone, Attack and Detune knobs, an amber preset window between chrome arrow buttons, five slide faders with ivory caps (Cave, Valley, You, Ridge, Peak) under green switch lights, a printed mountain range over the Altitude wordmark, and a chrome footswitch under an amber LED">
+<img src="docs/altitude.png" width="308" alt="Altitude, a powder-blue stompbox printed in navy, with ivory Tone, Attack, Detune and Blend knobs, an amber preset window between chrome arrow buttons, five slide faders with ivory caps (Cave, Valley, You, Ridge, Peak) under green switch lights, a printed mountain range over the Altitude wordmark, and a chrome footswitch under an amber LED">
 
 For guitar, bass, synths or anything else, on macOS and Windows. Five
 floors mix two octaves down, one down, your dry signal, one up and two
@@ -41,6 +41,7 @@ recorded parts, a little smeared on tight, fast riffs.
 | Attack | 0–1000 ms | Fades the octave floors in after each pick attack, for swells. 0 is instant |
 | Detune | 0–25 cents | Detunes the octave floors against each other, for chorus or 12-string shimmer |
 | Floor lights | On / Off | One above each fader. Off mutes that floor but keeps its level |
+| Blend | 0–100% | Mixes the whole stack, You included, in with your untouched signal. 100% is the stack alone; 0% is your signal alone |
 | Stomp | On / Off | The footswitch. Off fades the octaves out and passes your signal at full level |
 
 Drag a fader or a knob up or down (hold Shift for fine moves), scroll,
@@ -52,7 +53,7 @@ fade over about 20 ms, so they don't click.
 
 The ◀ ▶ buttons step through eight presets in the window above the
 faders. Loading one sets the faders and knobs, turns every floor on and
-leaves Stomp alone, and the host records it like any other control
+leaves Blend and Stomp alone, and the host records it like any other control
 change. The window shows the preset's name while the controls match it,
 and Custom once you change something.
 

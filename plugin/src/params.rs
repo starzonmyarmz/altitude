@@ -19,6 +19,8 @@ pub struct AltitudeParams {
     pub attack: FloatParam,
     #[id = "detune"]
     pub detune: FloatParam,
+    #[id = "blend"]
+    pub blend: FloatParam,
     #[id = "cave_on"]
     pub down2_on: BoolParam,
     #[id = "valley_on"]
@@ -55,6 +57,7 @@ impl Default for AltitudeParams {
             detune: FloatParam::new("Detune", s.detune_cents as f32, FloatRange::Linear { min: 0.0, max: 25.0 })
                 .with_unit(" cents")
                 .with_value_to_string(formatters::v2s_f32_rounded(1)),
+            blend: percent("Blend", s.blend),
             down2_on: BoolParam::new("Cave on", s.down2_on),
             down1_on: BoolParam::new("Valley on", s.down1_on),
             dry_on: BoolParam::new("You on", s.dry_on),
@@ -80,6 +83,7 @@ impl AltitudeParams {
             tone: self.tone.value() as f64,
             attack_ms: self.attack.value() as f64,
             detune_cents: self.detune.value() as f64,
+            blend: self.blend.value() as f64,
             down2_on: self.down2_on.value(),
             down1_on: self.down1_on.value(),
             dry_on: self.dry_on.value(),

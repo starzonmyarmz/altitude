@@ -4,6 +4,9 @@ What changed for people using Altitude, newest first. Code-only work stays in th
 
 ## [Unreleased]
 
+### Added
+- A Blend knob beside Detune, to mix the octaves in with your untouched signal instead of all or nothing. It sits outside the presets, so stepping through them keeps your blend.
+
 ## [0.3.0] - 2026-11-23
 
 ### Added

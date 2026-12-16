@@ -554,6 +554,7 @@
     <div class="control" data-knob="tone" style="--size: 52px"></div>
     <div class="control" data-knob="attack" style="--size: 52px"></div>
     <div class="control" data-knob="detune" style="--size: 52px"></div>
+    <div class="control" data-knob="blend" style="--size: 52px"></div>
   </div>
 
   <div class="presets" role="group" aria-label="Preset">
@@ -871,6 +872,7 @@
       { id: "tone", name: "Tone", steps: 0, default: 0.6, text: percent },
       { id: "attack", name: "Attack", steps: 0, default: 0, text: (n) => `${Math.round(n * 1000)} ms` },
       { id: "detune", name: "Detune", steps: 0, default: 0, text: (n) => `${(n * 25).toFixed(1)} cents` },
+      { id: "blend", name: "Blend", steps: 0, default: 1, text: percent },
       { id: "cave_on", name: "Cave on", steps: 1, default: 1, text: onOff },
       { id: "valley_on", name: "Valley on", steps: 1, default: 1, text: onOff },
       { id: "you_on", name: "You on", steps: 1, default: 1, text: onOff },

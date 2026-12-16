@@ -21,6 +21,8 @@ pub struct Settings {
     pub attack_ms: f64,
     /// Spread between the octave voices, 0 to 25 cents.
     pub detune_cents: f64,
+    /// How much of the stacked sound is heard over the untouched input, 0 to 100%.
+    pub blend: f64,
     pub down2_on: bool,
     pub down1_on: bool,
     pub dry_on: bool,
@@ -39,6 +41,7 @@ impl Default for Settings {
             tone: 60.0,
             attack_ms: 0.0,
             detune_cents: 0.0,
+            blend: 100.0,
             down2_on: true,
             down1_on: true,
             dry_on: true,
@@ -142,6 +145,8 @@ pub struct Engine {
     aa2: f64,
     hp_a: f64,
     gsmooth: f64,
+    blend: f64,
+    blend_s: f64,
     env_att: f64,
     env_rel: f64,
     env_slow: f64,
@@ -198,6 +203,8 @@ impl Engine {
             aa2: (-2.0 * PI * sr * 0.11 / sr).exp(),
             hp_a: (-2.0 * PI * 25.0 / sr).exp(),
             gsmooth: 1.0 - (-1.0 / (sr * 0.02)).exp(),
+            blend: 1.0,
+            blend_s: 1.0,
             env_att: 1.0 - (-1.0 / (sr * 0.0005)).exp(),
             env_rel: 1.0 - (-1.0 / (sr * 0.02)).exp(),
             env_slow: 1.0 - (-1.0 / (sr * 0.15)).exp(),
@@ -252,6 +259,7 @@ impl Engine {
         (self.t1, self.t2, self.hx, self.hy) = (0.0, 0.0, 0.0, 0.0);
         (self.envf, self.envs, self.trighang, self.swell) = (0.0, 0.0, 0.0, 1.0);
         (self.g1s, self.g2s, self.gds, self.g4s, self.g5s) = (0.0, 0.0, 0.0, 0.0, 0.0);
+        self.blend_s = self.blend;
         for s in [&mut self.down2, &mut self.down1, &mut self.up1, &mut self.up2] {
             s.p = 0.0;
         }
@@ -264,6 +272,7 @@ impl Engine {
         self.gd = s.dry / 100.0 * on(s.dry_on);
         self.g4 = s.up1 / 100.0 * on(s.up1_on);
         self.g5 = s.up2 / 100.0 * on(s.up2_on);
+        self.blend = s.blend / 100.0;
         self.tone_a = (-2.0 * PI * (400.0 * 50f64.powf(s.tone / 100.0)).min(self.sr * 0.45) / self.sr).exp();
         self.att_inc = if s.attack_ms > 0.0 { 1000.0 / (s.attack_ms * self.sr) } else { 1.0 };
         let dt = 2f64.powf(s.detune_cents / 1200.0);
@@ -299,6 +308,7 @@ impl Engine {
         self.gds = flush(self.gds + (self.gd - self.gds) * self.gsmooth);
         self.g4s = flush(self.g4s + (self.g4 - self.g4s) * self.gsmooth);
         self.g5s = flush(self.g5s + (self.g5 - self.g5s) * self.gsmooth);
+        self.blend_s = flush(self.blend_s + (self.blend - self.blend_s) * self.gsmooth);
 
         let (mem, wpos) = (&self.mem, self.wpos);
         let mut wet = self.down2.tick(mem, wpos, self.r_d2) * self.g1s
@@ -329,6 +339,10 @@ impl Engine {
         self.swell = (self.swell + self.att_inc).min(1.0);
         wet *= self.swell * self.swell;
 
-        (flush(spl0 * self.gds + wet), flush(spl1 * self.gds + wet))
+        let dry = 1.0 - self.blend_s;
+        (
+            flush(spl0 * dry + (spl0 * self.gds + wet) * self.blend_s),
+            flush(spl1 * dry + (spl1 * self.gds + wet) * self.blend_s),
+        )
     }
 }
